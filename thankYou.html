@@ -1,32 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="dist/output.css" />
+    <title>Thank You - Muhammad Fajar</title>
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <title>Document</title>
-</head>
+  <body class="bg-[#0a0f1e] min-h-screen flex items-center justify-center">
+    <!-- Background glow -->
+    <div
+      class="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"
+    ></div>
 
-<body class=" bg-slate-900">
-    <section class="text-white body-font">
-        <div class="container mx-auto flex px-5 py-24 items-center justify-center flex-col">
-            <img class="lg:w-1/5 md:w-2/6 w-3/6 mb-10 object-cover object-center rounded" alt="hero"
-                src="dist/img/mail.png">
-            <div class="text-center lg:w-2/3 w-full">
-                <h1 class="title-font sm:text-4xl text-3xl mb-4 font-medium text-white">Thank you for contacting me
-                </h1>
-                <p class="mb-8 leading-relaxed">Please check your email in 24 hours we will send you a reply as soon as
-                    possible. Thanks</p>
-                <div class="flex justify-center">
-                    <a href="index.html"
-                        class="inline-flex text-white bg-indigo-700 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded-lg text-base">Go
-                        Back</a>
-                </div>
-            </div>
-        </div>
+    <section class="text-center px-6 relative z-10">
+      <div
+        class="bg-white/5 border border-white/10 rounded-2xl p-12 max-w-md mx-auto backdrop-blur-sm"
+      >
+        <img
+          src="dist/img/mail.png"
+          alt="mail"
+          class="w-20 mx-auto mb-6 opacity-90"
+        />
+        <h1 class="text-white font-bold text-3xl mb-4">
+          Thank you for<br />contacting me!
+        </h1>
+        <p class="text-slate-400 leading-relaxed mb-8">
+          Please check your email within 24 hours — I'll send you a reply as
+          soon as possible.
+        </p>
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-500 text-[#0a0f1e] font-bold py-3 px-8 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/20"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-4 h-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+          Go Back
+        </a>
+      </div>
     </section>
-</body>
-
+  </body>
 </html>
