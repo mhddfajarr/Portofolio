@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: #131720;
+    color: #d8dee9;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased selection:bg-accent/20 selection:text-ink;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(111, 181, 168, 0.72);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ─── Subtle workflow dot-grid backdrop ─── */
+.canvas-grid {
+  background-image: radial-gradient(
+    rgba(148, 163, 184, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.canvas-grid-mask {
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    #000 35%,
+    transparent 100%
+  );
+}
+
+/* ─── Header ─── */
+.site-header {
+  @apply fixed top-0 inset-x-0 z-40 transition-colors duration-200 border-b border-transparent;
+}
+
+.site-header.scrolled {
+  @apply bg-canvas/90 border-line;
+  backdrop-filter: blur(12px);
+}
+
+.nav-link {
+  @apply text-sm text-ink-soft hover:text-ink transition-colors duration-150 relative py-1;
+}
+
+.nav-link[aria-current="true"] {
+  @apply text-accent;
+}
+
+.nav-link[aria-current="true"]::after {
+  content: "";
+  @apply absolute inset-x-0 -bottom-0.5 h-px bg-accent/70;
+}
+
+/* ─── Surfaces & Cards ─── */
+.panel {
+  @apply bg-surface border border-line rounded-xl;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.panel-interactive {
+  @apply panel hover:border-accent-border hover:bg-surface;
+}
+
+.mono-label {
+  @apply font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-recessed px-2.5 py-1 font-mono text-[11px] text-ink-soft;
+}
+
+.chip-accent {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-accent-border bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent;
+}
+
+.chip-sand {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-sand-border bg-sand-soft px-2.5 py-1 font-mono text-[11px] text-sand;
+}
+
+.chip-steel {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-steel-border bg-steel-soft px-2.5 py-1 font-mono text-[11px] text-steel;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-accent-hover;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent-border hover:text-accent;
+}
+
+.btn-sm {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-line bg-recessed px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors duration-150 hover:border-accent-border hover:text-accent;
+}
+
+.btn-sm-primary {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-accent-border bg-accent-soft px-3 py-1.5 text-xs font-medium text-accent transition-colors duration-150 hover:bg-accent/20;
+}
+
+/* ─── Profile Workflow Nodes & Dynamic SVG Connectors ─── */
+.profile-node {
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.profile-node[data-state="idle"] {
+  opacity: 0.62;
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+.profile-node[data-state="idle"]:hover {
+  opacity: 0.9;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.profile-node[data-state="waiting"] {
+  opacity: 1;
+  border-color: rgba(203, 176, 132, 0.58);
+  box-shadow: 0 0 0 1px rgba(203, 176, 132, 0.18), 0 16px 36px -18px rgba(203, 176, 132, 0.28);
+}
+
+@layer components {
+  .hitl-gate {
+    @apply relative z-20 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-sand-border bg-surface/95 px-4 py-3 shadow-soft backdrop-blur-sm;
+  }
+}
+
+.profile-node[data-state="ready"] {
+  opacity: 1;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.profile-node[data-state="running"] {
+  opacity: 1;
+  border-color: rgba(203, 176, 132, 0.55);
+  box-shadow: 0 0 0 1px rgba(203, 176, 132, 0.16), 0 14px 32px -18px rgba(203, 176, 132, 0.25);
+}
+
+.profile-node[data-state="done"] {
+  opacity: 1;
+  border-color: rgba(111, 181, 168, 0.42);
+  box-shadow: 0 0 0 1px rgba(111, 181, 168, 0.12), 0 14px 32px -18px rgba(6, 9, 15, 0.5);
+}
+
+.flow-port {
+  position: absolute;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  background-color: #131720;
+  border: 2px solid rgba(148, 163, 184, 0.35);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  z-index: 2;
+}
+
+.flow-port-top {
+  top: -6px;
+}
+
+.flow-port-bottom {
+  bottom: -6px;
+}
+
+.flow-port[data-port-state="running"] {
+  border-color: #cbb084;
+  background-color: #cbb084;
+}
+
+.flow-port[data-port-state="done"] {
+  border-color: #6fb5a8;
+  background-color: #6fb5a8;
+}
+
+.flow-port[data-port-state="ready"] {
+  border-color: rgba(111, 181, 168, 0.72);
+  background-color: #131720;
+}
+
+.profile-edge-base {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 6;
+}
+
+.profile-edge-active {
+  fill: none;
+  stroke: rgba(111, 181, 168, 0.85);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-edge-active {
+    transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .status-dot-live {
+    animation: soft-pulse 2.8s ease-in-out infinite;
+  }
+
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  }
+
+  .reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-edge-active[data-edge-state="done"] {
+  stroke-dashoffset: 0;
+}
+
+.exp-role-node {
+  @apply relative flex w-full flex-col rounded-lg border border-line bg-recessed px-4 py-3.5 text-left transition-colors duration-150;
+}
+
+.exp-role-node:hover {
+  border-color: rgba(148, 163, 184, 0.34);
+  background-color: #161b26;
+}
+
+.exp-role-node[aria-selected="true"] {
+  border-color: rgba(111, 181, 168, 0.55);
+  background-color: rgba(111, 181, 168, 0.08);
+}
+
+.exp-role-node[data-role-state="running"] {
+  border-color: rgba(203, 176, 132, 0.6);
+  background-color: rgba(203, 176, 132, 0.08);
+}
+
+.exp-role-node[data-role-state="done"][aria-selected="false"] {
+  border-color: rgba(111, 181, 168, 0.28);
+}
+
+.role-connector-line {
+  stroke: rgba(148, 163, 184, 0.28);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  fill: none;
+}
+
+.role-connector-active {
+  stroke: rgba(111, 181, 168, 0.78);
+  stroke-width: 1.75;
+  fill: none;
+}
+
+/* ─── Editorial Approach Selector (distinct from workflow diagram) ─── */
+.approach-tab {
+  @apply w-full border-l-2 border-line py-3.5 pl-4 pr-3 text-left transition-colors duration-150 hover:border-line-strong hover:bg-surface/50;
+}
+
+.approach-tab[aria-selected="true"] {
+  @apply border-accent bg-surface/80;
+}
+
+.approach-tab[aria-selected="true"] .approach-tab-title {
+  @apply text-ink;
+}
+
+.approach-tab[aria-selected="true"] .approach-tab-index {
+  @apply text-accent;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ─── Filter buttons ─── */
+.filter-btn {
+  @apply rounded-md border border-line bg-recessed px-3 py-1.5 font-mono text-xs text-ink-soft transition-colors duration-150 hover:border-line-strong hover:text-ink;
+}
+
+.filter-btn[aria-pressed="true"] {
+  @apply border-accent-border bg-accent-soft text-accent;
+}
+
+/* ─── Subtle form inputs ─── */
+.field-input {
+  @apply w-full rounded-lg border border-line bg-recessed px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 focus:border-accent-border focus:outline-none focus:ring-1 focus:ring-accent/40;
+}
+
+/* ─── Subtle spinner ─── */
+.btn-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid rgba(19, 23, 32, 0.28);
+  border-top-color: #131720;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-spinner {
+    animation: spin 0.75s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Skip link ─── */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas;
+}
